@@ -133,6 +133,366 @@ func (x *OrderAddResp) GetCode() int64 {
 	return 0
 }
 
+type OrderDeleteReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,4,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Price         uint32                 `protobuf:"fixed32,2,opt,name=price,proto3" json:"price,omitempty"`
+	Num           int64                  `protobuf:"varint,3,opt,name=num,proto3" json:"num,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OrderDeleteReq) Reset() {
+	*x = OrderDeleteReq{}
+	mi := &file_user_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OrderDeleteReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OrderDeleteReq) ProtoMessage() {}
+
+func (x *OrderDeleteReq) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OrderDeleteReq.ProtoReflect.Descriptor instead.
+func (*OrderDeleteReq) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *OrderDeleteReq) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *OrderDeleteReq) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *OrderDeleteReq) GetPrice() uint32 {
+	if x != nil {
+		return x.Price
+	}
+	return 0
+}
+
+func (x *OrderDeleteReq) GetNum() int64 {
+	if x != nil {
+		return x.Num
+	}
+	return 0
+}
+
+type OrderDeleteResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Msg           string                 `protobuf:"bytes,1,opt,name=msg,proto3" json:"msg,omitempty"`
+	Code          int64                  `protobuf:"varint,2,opt,name=code,proto3" json:"code,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OrderDeleteResp) Reset() {
+	*x = OrderDeleteResp{}
+	mi := &file_user_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OrderDeleteResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OrderDeleteResp) ProtoMessage() {}
+
+func (x *OrderDeleteResp) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OrderDeleteResp.ProtoReflect.Descriptor instead.
+func (*OrderDeleteResp) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *OrderDeleteResp) GetMsg() string {
+	if x != nil {
+		return x.Msg
+	}
+	return ""
+}
+
+func (x *OrderDeleteResp) GetCode() int64 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+type OrderUpdateReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,4,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Price         uint32                 `protobuf:"fixed32,2,opt,name=price,proto3" json:"price,omitempty"`
+	Num           int64                  `protobuf:"varint,3,opt,name=num,proto3" json:"num,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OrderUpdateReq) Reset() {
+	*x = OrderUpdateReq{}
+	mi := &file_user_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OrderUpdateReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OrderUpdateReq) ProtoMessage() {}
+
+func (x *OrderUpdateReq) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OrderUpdateReq.ProtoReflect.Descriptor instead.
+func (*OrderUpdateReq) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *OrderUpdateReq) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *OrderUpdateReq) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *OrderUpdateReq) GetPrice() uint32 {
+	if x != nil {
+		return x.Price
+	}
+	return 0
+}
+
+func (x *OrderUpdateReq) GetNum() int64 {
+	if x != nil {
+		return x.Num
+	}
+	return 0
+}
+
+type OrderUpdateResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Msg           string                 `protobuf:"bytes,1,opt,name=msg,proto3" json:"msg,omitempty"`
+	Code          int64                  `protobuf:"varint,2,opt,name=code,proto3" json:"code,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OrderUpdateResp) Reset() {
+	*x = OrderUpdateResp{}
+	mi := &file_user_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OrderUpdateResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OrderUpdateResp) ProtoMessage() {}
+
+func (x *OrderUpdateResp) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OrderUpdateResp.ProtoReflect.Descriptor instead.
+func (*OrderUpdateResp) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *OrderUpdateResp) GetMsg() string {
+	if x != nil {
+		return x.Msg
+	}
+	return ""
+}
+
+func (x *OrderUpdateResp) GetCode() int64 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+type OrderListReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,4,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Price         uint32                 `protobuf:"fixed32,2,opt,name=price,proto3" json:"price,omitempty"`
+	Num           int64                  `protobuf:"varint,3,opt,name=num,proto3" json:"num,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OrderListReq) Reset() {
+	*x = OrderListReq{}
+	mi := &file_user_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OrderListReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OrderListReq) ProtoMessage() {}
+
+func (x *OrderListReq) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OrderListReq.ProtoReflect.Descriptor instead.
+func (*OrderListReq) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *OrderListReq) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *OrderListReq) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *OrderListReq) GetPrice() uint32 {
+	if x != nil {
+		return x.Price
+	}
+	return 0
+}
+
+func (x *OrderListReq) GetNum() int64 {
+	if x != nil {
+		return x.Num
+	}
+	return 0
+}
+
+type OrderListResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Msg           string                 `protobuf:"bytes,1,opt,name=msg,proto3" json:"msg,omitempty"`
+	Code          int64                  `protobuf:"varint,2,opt,name=code,proto3" json:"code,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OrderListResp) Reset() {
+	*x = OrderListResp{}
+	mi := &file_user_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OrderListResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OrderListResp) ProtoMessage() {}
+
+func (x *OrderListResp) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OrderListResp.ProtoReflect.Descriptor instead.
+func (*OrderListResp) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *OrderListResp) GetMsg() string {
+	if x != nil {
+		return x.Msg
+	}
+	return ""
+}
+
+func (x *OrderListResp) GetCode() int64 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
 var File_user_proto protoreflect.FileDescriptor
 
 const file_user_proto_rawDesc = "" +
@@ -145,9 +505,36 @@ const file_user_proto_rawDesc = "" +
 	"\x03num\x18\x03 \x01(\x03R\x03num\"4\n" +
 	"\fOrderAddResp\x12\x10\n" +
 	"\x03msg\x18\x01 \x01(\tR\x03msg\x12\x12\n" +
-	"\x04code\x18\x02 \x01(\x03R\x04code2<\n" +
+	"\x04code\x18\x02 \x01(\x03R\x04code\"\\\n" +
+	"\x0eOrderDeleteReq\x12\x0e\n" +
+	"\x02id\x18\x04 \x01(\x03R\x02id\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
+	"\x05price\x18\x02 \x01(\aR\x05price\x12\x10\n" +
+	"\x03num\x18\x03 \x01(\x03R\x03num\"7\n" +
+	"\x0fOrderDeleteResp\x12\x10\n" +
+	"\x03msg\x18\x01 \x01(\tR\x03msg\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\x03R\x04code\"\\\n" +
+	"\x0eOrderUpdateReq\x12\x0e\n" +
+	"\x02id\x18\x04 \x01(\x03R\x02id\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
+	"\x05price\x18\x02 \x01(\aR\x05price\x12\x10\n" +
+	"\x03num\x18\x03 \x01(\x03R\x03num\"7\n" +
+	"\x0fOrderUpdateResp\x12\x10\n" +
+	"\x03msg\x18\x01 \x01(\tR\x03msg\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\x03R\x04code\"Z\n" +
+	"\fOrderListReq\x12\x0e\n" +
+	"\x02id\x18\x04 \x01(\x03R\x02id\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
+	"\x05price\x18\x02 \x01(\aR\x05price\x12\x10\n" +
+	"\x03num\x18\x03 \x01(\x03R\x03num\"5\n" +
+	"\rOrderListResp\x12\x10\n" +
+	"\x03msg\x18\x01 \x01(\tR\x03msg\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\x03R\x04code2\xf0\x01\n" +
 	"\x05Order\x123\n" +
-	"\bOrderAdd\x12\x12.proto.OrderAddReq\x1a\x13.proto.OrderAddRespB\x04Z\x02./b\x06proto3"
+	"\bOrderAdd\x12\x12.proto.OrderAddReq\x1a\x13.proto.OrderAddResp\x12<\n" +
+	"\vOrderDelete\x12\x15.proto.OrderDeleteReq\x1a\x16.proto.OrderDeleteResp\x12<\n" +
+	"\vOrderUpdate\x12\x15.proto.OrderUpdateReq\x1a\x16.proto.OrderUpdateResp\x126\n" +
+	"\tOrderList\x12\x13.proto.OrderListReq\x1a\x14.proto.OrderListRespB\x04Z\x02./b\x06proto3"
 
 var (
 	file_user_proto_rawDescOnce sync.Once
@@ -161,16 +548,28 @@ func file_user_proto_rawDescGZIP() []byte {
 	return file_user_proto_rawDescData
 }
 
-var file_user_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_user_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_user_proto_goTypes = []any{
-	(*OrderAddReq)(nil),  // 0: proto.OrderAddReq
-	(*OrderAddResp)(nil), // 1: proto.OrderAddResp
+	(*OrderAddReq)(nil),     // 0: proto.OrderAddReq
+	(*OrderAddResp)(nil),    // 1: proto.OrderAddResp
+	(*OrderDeleteReq)(nil),  // 2: proto.OrderDeleteReq
+	(*OrderDeleteResp)(nil), // 3: proto.OrderDeleteResp
+	(*OrderUpdateReq)(nil),  // 4: proto.OrderUpdateReq
+	(*OrderUpdateResp)(nil), // 5: proto.OrderUpdateResp
+	(*OrderListReq)(nil),    // 6: proto.OrderListReq
+	(*OrderListResp)(nil),   // 7: proto.OrderListResp
 }
 var file_user_proto_depIdxs = []int32{
 	0, // 0: proto.Order.OrderAdd:input_type -> proto.OrderAddReq
-	1, // 1: proto.Order.OrderAdd:output_type -> proto.OrderAddResp
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	2, // 1: proto.Order.OrderDelete:input_type -> proto.OrderDeleteReq
+	4, // 2: proto.Order.OrderUpdate:input_type -> proto.OrderUpdateReq
+	6, // 3: proto.Order.OrderList:input_type -> proto.OrderListReq
+	1, // 4: proto.Order.OrderAdd:output_type -> proto.OrderAddResp
+	3, // 5: proto.Order.OrderDelete:output_type -> proto.OrderDeleteResp
+	5, // 6: proto.Order.OrderUpdate:output_type -> proto.OrderUpdateResp
+	7, // 7: proto.Order.OrderList:output_type -> proto.OrderListResp
+	4, // [4:8] is the sub-list for method output_type
+	0, // [0:4] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -187,7 +586,7 @@ func file_user_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_user_proto_rawDesc), len(file_user_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
