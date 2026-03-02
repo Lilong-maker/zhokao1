@@ -493,6 +493,118 @@ func (x *OrderListResp) GetCode() int64 {
 	return 0
 }
 
+type ZWeiAddReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Fang          string                 `protobuf:"bytes,2,opt,name=Fang,proto3" json:"Fang,omitempty"`
+	GoZhong       string                 `protobuf:"bytes,3,opt,name=GoZhong,proto3" json:"GoZhong,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ZWeiAddReq) Reset() {
+	*x = ZWeiAddReq{}
+	mi := &file_user_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ZWeiAddReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ZWeiAddReq) ProtoMessage() {}
+
+func (x *ZWeiAddReq) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ZWeiAddReq.ProtoReflect.Descriptor instead.
+func (*ZWeiAddReq) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ZWeiAddReq) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ZWeiAddReq) GetFang() string {
+	if x != nil {
+		return x.Fang
+	}
+	return ""
+}
+
+func (x *ZWeiAddReq) GetGoZhong() string {
+	if x != nil {
+		return x.GoZhong
+	}
+	return ""
+}
+
+type ZWeiAddResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Msg           string                 `protobuf:"bytes,1,opt,name=msg,proto3" json:"msg,omitempty"`
+	Code          int64                  `protobuf:"varint,2,opt,name=code,proto3" json:"code,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ZWeiAddResp) Reset() {
+	*x = ZWeiAddResp{}
+	mi := &file_user_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ZWeiAddResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ZWeiAddResp) ProtoMessage() {}
+
+func (x *ZWeiAddResp) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ZWeiAddResp.ProtoReflect.Descriptor instead.
+func (*ZWeiAddResp) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *ZWeiAddResp) GetMsg() string {
+	if x != nil {
+		return x.Msg
+	}
+	return ""
+}
+
+func (x *ZWeiAddResp) GetCode() int64 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
 var File_user_proto protoreflect.FileDescriptor
 
 const file_user_proto_rawDesc = "" +
@@ -529,9 +641,18 @@ const file_user_proto_rawDesc = "" +
 	"\x03num\x18\x03 \x01(\x03R\x03num\"5\n" +
 	"\rOrderListResp\x12\x10\n" +
 	"\x03msg\x18\x01 \x01(\tR\x03msg\x12\x12\n" +
-	"\x04code\x18\x02 \x01(\x03R\x04code2\xf0\x01\n" +
+	"\x04code\x18\x02 \x01(\x03R\x04code\"N\n" +
+	"\n" +
+	"ZWeiAddReq\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
+	"\x04Fang\x18\x02 \x01(\tR\x04Fang\x12\x18\n" +
+	"\aGoZhong\x18\x03 \x01(\tR\aGoZhong\"3\n" +
+	"\vZWeiAddResp\x12\x10\n" +
+	"\x03msg\x18\x01 \x01(\tR\x03msg\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\x03R\x04code2\xa2\x02\n" +
 	"\x05Order\x123\n" +
-	"\bOrderAdd\x12\x12.proto.OrderAddReq\x1a\x13.proto.OrderAddResp\x12<\n" +
+	"\bOrderAdd\x12\x12.proto.OrderAddReq\x1a\x13.proto.OrderAddResp\x120\n" +
+	"\aZWeiAdd\x12\x11.proto.ZWeiAddReq\x1a\x12.proto.ZWeiAddResp\x12<\n" +
 	"\vOrderDelete\x12\x15.proto.OrderDeleteReq\x1a\x16.proto.OrderDeleteResp\x12<\n" +
 	"\vOrderUpdate\x12\x15.proto.OrderUpdateReq\x1a\x16.proto.OrderUpdateResp\x126\n" +
 	"\tOrderList\x12\x13.proto.OrderListReq\x1a\x14.proto.OrderListRespB\x04Z\x02./b\x06proto3"
@@ -548,7 +669,7 @@ func file_user_proto_rawDescGZIP() []byte {
 	return file_user_proto_rawDescData
 }
 
-var file_user_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_user_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_user_proto_goTypes = []any{
 	(*OrderAddReq)(nil),     // 0: proto.OrderAddReq
 	(*OrderAddResp)(nil),    // 1: proto.OrderAddResp
@@ -558,18 +679,22 @@ var file_user_proto_goTypes = []any{
 	(*OrderUpdateResp)(nil), // 5: proto.OrderUpdateResp
 	(*OrderListReq)(nil),    // 6: proto.OrderListReq
 	(*OrderListResp)(nil),   // 7: proto.OrderListResp
+	(*ZWeiAddReq)(nil),      // 8: proto.ZWeiAddReq
+	(*ZWeiAddResp)(nil),     // 9: proto.ZWeiAddResp
 }
 var file_user_proto_depIdxs = []int32{
 	0, // 0: proto.Order.OrderAdd:input_type -> proto.OrderAddReq
-	2, // 1: proto.Order.OrderDelete:input_type -> proto.OrderDeleteReq
-	4, // 2: proto.Order.OrderUpdate:input_type -> proto.OrderUpdateReq
-	6, // 3: proto.Order.OrderList:input_type -> proto.OrderListReq
-	1, // 4: proto.Order.OrderAdd:output_type -> proto.OrderAddResp
-	3, // 5: proto.Order.OrderDelete:output_type -> proto.OrderDeleteResp
-	5, // 6: proto.Order.OrderUpdate:output_type -> proto.OrderUpdateResp
-	7, // 7: proto.Order.OrderList:output_type -> proto.OrderListResp
-	4, // [4:8] is the sub-list for method output_type
-	0, // [0:4] is the sub-list for method input_type
+	8, // 1: proto.Order.ZWeiAdd:input_type -> proto.ZWeiAddReq
+	2, // 2: proto.Order.OrderDelete:input_type -> proto.OrderDeleteReq
+	4, // 3: proto.Order.OrderUpdate:input_type -> proto.OrderUpdateReq
+	6, // 4: proto.Order.OrderList:input_type -> proto.OrderListReq
+	1, // 5: proto.Order.OrderAdd:output_type -> proto.OrderAddResp
+	9, // 6: proto.Order.ZWeiAdd:output_type -> proto.ZWeiAddResp
+	3, // 7: proto.Order.OrderDelete:output_type -> proto.OrderDeleteResp
+	5, // 8: proto.Order.OrderUpdate:output_type -> proto.OrderUpdateResp
+	7, // 9: proto.Order.OrderList:output_type -> proto.OrderListResp
+	5, // [5:10] is the sub-list for method output_type
+	0, // [0:5] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -586,7 +711,7 @@ func file_user_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_user_proto_rawDesc), len(file_user_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -2,11 +2,12 @@ package init
 
 import (
 	"fmt"
+	"zhokao1/srv/dasic/config"
+	"zhokao1/srv/model"
+
 	"github.com/spf13/viper"
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
-	"zhokao1/srv/dasic/config"
-	"zhokao1/srv/model"
 )
 
 func init() {
@@ -28,7 +29,7 @@ func MysqlInit() {
 	)
 	config.DB, err = gorm.Open(mysql.Open(dsn), &gorm.Config{})
 	fmt.Println("数据库加载成功")
-	err = config.DB.AutoMigrate(&model.Order{})
+	err = config.DB.AutoMigrate(&model.Order{}, &model.ZWei{})
 	if err != nil {
 		return
 	}

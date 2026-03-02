@@ -20,6 +20,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	Order_OrderAdd_FullMethodName    = "/proto.Order/OrderAdd"
+	Order_ZWeiAdd_FullMethodName     = "/proto.Order/ZWeiAdd"
 	Order_OrderDelete_FullMethodName = "/proto.Order/OrderDelete"
 	Order_OrderUpdate_FullMethodName = "/proto.Order/OrderUpdate"
 	Order_OrderList_FullMethodName   = "/proto.Order/OrderList"
@@ -30,6 +31,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type OrderClient interface {
 	OrderAdd(ctx context.Context, in *OrderAddReq, opts ...grpc.CallOption) (*OrderAddResp, error)
+	ZWeiAdd(ctx context.Context, in *ZWeiAddReq, opts ...grpc.CallOption) (*ZWeiAddResp, error)
 	OrderDelete(ctx context.Context, in *OrderDeleteReq, opts ...grpc.CallOption) (*OrderDeleteResp, error)
 	OrderUpdate(ctx context.Context, in *OrderUpdateReq, opts ...grpc.CallOption) (*OrderUpdateResp, error)
 	OrderList(ctx context.Context, in *OrderListReq, opts ...grpc.CallOption) (*OrderListResp, error)
@@ -47,6 +49,16 @@ func (c *orderClient) OrderAdd(ctx context.Context, in *OrderAddReq, opts ...grp
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(OrderAddResp)
 	err := c.cc.Invoke(ctx, Order_OrderAdd_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *orderClient) ZWeiAdd(ctx context.Context, in *ZWeiAddReq, opts ...grpc.CallOption) (*ZWeiAddResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ZWeiAddResp)
+	err := c.cc.Invoke(ctx, Order_ZWeiAdd_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -88,6 +100,7 @@ func (c *orderClient) OrderList(ctx context.Context, in *OrderListReq, opts ...g
 // for forward compatibility.
 type OrderServer interface {
 	OrderAdd(context.Context, *OrderAddReq) (*OrderAddResp, error)
+	ZWeiAdd(context.Context, *ZWeiAddReq) (*ZWeiAddResp, error)
 	OrderDelete(context.Context, *OrderDeleteReq) (*OrderDeleteResp, error)
 	OrderUpdate(context.Context, *OrderUpdateReq) (*OrderUpdateResp, error)
 	OrderList(context.Context, *OrderListReq) (*OrderListResp, error)
@@ -103,6 +116,9 @@ type UnimplementedOrderServer struct{}
 
 func (UnimplementedOrderServer) OrderAdd(context.Context, *OrderAddReq) (*OrderAddResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method OrderAdd not implemented")
+}
+func (UnimplementedOrderServer) ZWeiAdd(context.Context, *ZWeiAddReq) (*ZWeiAddResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method ZWeiAdd not implemented")
 }
 func (UnimplementedOrderServer) OrderDelete(context.Context, *OrderDeleteReq) (*OrderDeleteResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method OrderDelete not implemented")
@@ -148,6 +164,24 @@ func _Order_OrderAdd_Handler(srv interface{}, ctx context.Context, dec func(inte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(OrderServer).OrderAdd(ctx, req.(*OrderAddReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Order_ZWeiAdd_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ZWeiAddReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OrderServer).ZWeiAdd(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Order_ZWeiAdd_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OrderServer).ZWeiAdd(ctx, req.(*ZWeiAddReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -216,6 +250,10 @@ var Order_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "OrderAdd",
 			Handler:    _Order_OrderAdd_Handler,
+		},
+		{
+			MethodName: "ZWeiAdd",
+			Handler:    _Order_ZWeiAdd_Handler,
 		},
 		{
 			MethodName: "OrderDelete",
